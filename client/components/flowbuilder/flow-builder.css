@@ -1,0 +1,443 @@
+/* Smooth animations untuk React Flow */
+
+/* Enhanced node animations with smooth spring-like movement */
+.react-flow__node {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.react-flow__node:hover {
+  transform: scale(1.03) translateZ(0);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.react-flow__node.selected {
+  transform: scale(1.06) translateZ(0);
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.25);
+  z-index: 15;
+}
+
+/* Handle animations */
+.react-flow__handle {
+  transition: all 0.2s ease;
+  cursor: crosshair;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.react-flow__handle-connecting {
+  animation: pulse 1s infinite;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+}
+
+/* Edge animations */
+.react-flow__edge {
+  transition: all 0.2s ease;
+}
+
+.react-flow__edge:hover {
+  stroke-width: 3px;
+}
+
+.react-flow__edge.selected {
+  stroke-width: 4px;
+  stroke: #3b82f6;
+  animation: flow 2s linear infinite;
+}
+
+/* Connection line animation */
+.react-flow__connectionline {
+  stroke: #3b82f6;
+  stroke-width: 2px;
+  stroke-dasharray: 5, 5;
+  animation: dash 0.5s linear infinite;
+}
+
+/* Keyframes */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.7;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes flow {
+  0% {
+    stroke-dasharray: 0, 10, 0, 10;
+  }
+  50% {
+    stroke-dasharray: 0, 0, 10, 10;
+  }
+  100% {
+    stroke-dasharray: 10, 0, 10, 0;
+  }
+}
+
+/* Custom node styles */
+.flow-node-container {
+  position: relative;
+}
+
+.flow-node-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.flow-node-container:hover::before {
+  opacity: 1;
+}
+
+/* Enhanced dragging effects with smooth spring physics */
+.react-flow__node[data-dragging="true"] {
+  transform: scale(1.12) rotate(3deg) translateZ(0);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(59, 130, 246, 0.3);
+  z-index: 1000;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: brightness(1.1);
+}
+
+/* Smooth node position updates */
+.react-flow__node.updating {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Magnetic snap effect */
+.react-flow__node.snapping {
+  animation: magneticSnap 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes magneticSnap {
+  0% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Canvas grid enhancement */
+.react-flow__background {
+  opacity: 0.3;
+}
+
+/* Minimap styling */
+.react-flow__minimap {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Controls styling */
+.react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.react-flow__controls button {
+  transition: all 0.2s ease;
+}
+
+.react-flow__controls button:hover {
+  background: #3b82f6;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Selection box */
+.react-flow__nodesselection-rect {
+  fill: rgba(59, 130, 246, 0.1);
+  stroke: #3b82f6;
+  stroke-width: 2;
+  stroke-dasharray: 5, 5;
+  animation: dash 1s linear infinite;
+}
+
+/* Enhanced smooth transitions for panning with momentum */
+.react-flow__pane {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Smooth viewport transformations */
+.react-flow__viewport {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Enhanced node connector preview with spring animation */
+.node-connector-preview {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #3b82f6;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.node-connector-preview.active {
+  transform: scale(1);
+  animation: springPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes springPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+/* Enhanced handle glow effect with smoother transitions */
+.react-flow__handle.glow {
+  box-shadow:
+    0 0 8px rgba(59, 130, 246, 0.6),
+    0 0 16px rgba(59, 130, 246, 0.4),
+    0 0 24px rgba(59, 130, 246, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced floating particles with organic movement */
+.drag-particles {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #3b82f6, rgba(59, 130, 246, 0.4));
+  border-radius: 50%;
+  animation: organicFloat 3s ease-in-out infinite;
+}
+
+@keyframes organicFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1) rotate(0deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-8px) translateX(3px) scale(1.1) rotate(90deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-15px) translateX(-2px) scale(1.3) rotate(180deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-8px) translateX(-5px) scale(1.1) rotate(270deg);
+    opacity: 0.9;
+  }
+}
+
+/* Enhanced edge path */
+.react-flow__edge path {
+  transition: stroke-width 0.2s ease, stroke 0.2s ease;
+}
+
+/* Node type specific styling */
+.react-flow__node-trigger {
+  border: none;
+}
+
+.react-flow__node-condition {
+  border: none;
+}
+
+.react-flow__node-ai-response {
+  border: none;
+}
+
+.react-flow__node-send-message {
+  border: none;
+}
+
+.react-flow__node-end {
+  border: none;
+}
+
+/* Smooth canvas with hardware acceleration */
+.smooth-canvas {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.smooth-canvas .react-flow__renderer {
+  transform: translateZ(0);
+}
+
+/* Enhanced node movement with GPU acceleration */
+.react-flow__node {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth connection line animation */
+.react-flow__connectionline {
+  stroke: #3b82f6;
+  stroke-width: 3px;
+  stroke-dasharray: 8, 5;
+  animation: smoothDash 1s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.3));
+}
+
+@keyframes smoothDash {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+
+/* Enhanced edge animations with smooth flow */
+.react-flow__edge.animated path {
+  stroke-dasharray: 5;
+  animation: edgeFlow 20s ease-in-out infinite;
+}
+
+@keyframes edgeFlow {
+  0%, 100% {
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dashoffset: -50;
+  }
+}
+
+/* Smooth node selection transition */
+.react-flow__node.selectable:hover {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(-2px) scale(1.02) translateZ(0);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+}
+
+/* Loading animation for nodes */
+.node-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.node-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Smooth zoom animations */
+.react-flow__controls button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.react-flow__controls button:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced minimap with smooth updates */
+.react-flow__minimap {
+  transition: all 0.3s ease;
+}
+
+.react-flow__minimap-node {
+  transition: all 0.2s ease;
+}
+
+/* Smooth background pattern */
+.react-flow__background {
+  transition: opacity 0.3s ease;
+}
+
+/* Performance optimizations */
+.react-flow__pane {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth node entry animation */
+.node-entry-animation {
+  animation: nodeEntry 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes nodeEntry {
+  0% {
+    transform: scale(0.3) rotate(-10deg) translateY(50px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg) translateY(-10px);
+    opacity: 0.8;
+    filter: blur(1px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translateY(0px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* Smooth handle connection feedback */
+.react-flow__handle:hover {
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: scale(1.4);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+}
+
+/* Enhanced edge hover effects */
+.react-flow__edge:hover path {
+  stroke-width: 4px;
+  transition: stroke-width 0.2s ease;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.3));
+}

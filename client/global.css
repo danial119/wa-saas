@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ResizeObserver stability fixes */
+.react-flow__renderer {
+  contain: layout style paint;
+}
+
+.react-flow__container {
+  will-change: auto;
+  contain: layout;
+}
+
+/* Prevent unnecessary reflows that can trigger ResizeObserver loops */
+.react-flow__node {
+  contain: layout style;
+}
+
+.react-flow__edge {
+  contain: layout;
+}
+
+/* Stabilize layout for modal and dynamic components */
+[data-radix-popper-content-wrapper],
+[data-radix-portal] {
+  contain: layout;
+}
+
+/* General stability improvements */
+.layout-stable {
+  contain: layout style paint;
+}
+
+.size-stable {
+  contain: size layout;
+}
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 22% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 22% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 22% 5%;
+
+    --primary: 143 78% 37%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 22% 5%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 143 20% 95%;
+    --muted-foreground: 143 20% 40%;
+
+    --accent: 143 30% 90%;
+    --accent-foreground: 143 78% 37%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 143 20% 88%;
+    --input: 143 20% 88%;
+    --ring: 143 78% 37%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 22% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 143 78% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 10%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 210 20% 15%;
+    --sidebar-ring: 143 78% 37%;
+  }
+
+  .dark {
+    --background: 210 22% 5%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 20% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 20% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 143 78% 37%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 20% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 210 20% 15%;
+    --accent-foreground: 143 78% 37%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 210 20% 15%;
+    --input: 210 20% 15%;
+    --ring: 143 78% 37%;
+
+    --sidebar-background: 210 22% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 143 78% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 10%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 210 20% 15%;
+    --sidebar-ring: 143 78% 37%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .progress-warning [data-state="complete"] {
+    background-color: #f59e0b;
+  }
+
+  .progress-destructive [data-state="complete"] {
+    background-color: #ef4444;
+  }
+}
